@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bangla Times | ৯/১১</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Kalpurush', 'SolaimanLipi', Arial, sans-serif;
+            line-height: 2;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header */
+        .header {
+            background: #2c3e50;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+        
+        .logo {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .tagline {
+            font-size: 1.1em;
+            opacity: 0.8;
+        }
+        
+        /* Navigation */
+        .nav {
+            background: #34495e;
+            padding: 15px 0;
+        }
+        
+        .nav-menu {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        .nav-menu li {
+            margin: 0 15px;
+        }
+        
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        
+        .nav-menu a:hover {
+            background: #2c3e50;
+        }
+        
+        /* Posts Grid - PERFECT FIXED */
+        .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+            align-items: start;
+        }
+        
+        .post-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            height: 420px;
+        }
+        
+        .post-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+        
+        .post-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 3px solid #e74c3c;
+            flex-shrink: 0;
+        }
+        
+        .post-content {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+        }
+        
+        .post-category {
+            background: #e74c3c;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            display: inline-block;
+            margin-bottom: 12px;
+            flex-shrink: 0;
+        }
+        
+        .post-title {
+            font-size: 1.3em;
+            margin-bottom: 12px;
+            color: #2c3e50;
+            line-height: 1.4;
+            flex: 1;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            min-height: 3.6em;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
+        
+        .post-excerpt {
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.5;
+            flex: 1;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            min-height: 4.5em;
+        }
+        
+        .post-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #888;
+            font-size: 0.9em;
+            border-top: 1px solid #eee;
+            padding-top: 12px;
+            margin-top: auto;
+            flex-shrink: 0;
+        }
+        
+        /* Single Post View */
+        .single-post {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .single-post-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+        
+        .single-post-content {
+            padding: 30px;
+        }
+        
+        .single-post .post-category {
+            margin-bottom: 20px;
+        }
+        
+        .single-post-title {
+            font-size: 2em;
+            margin-bottom: 20px;
+            color: #2c3e50;
+            line-height: 1.3;
+            word-break: break-word;
+        }
+        
+        .post-full-content {
+            line-height: 1.8;
+            font-size: 1.1em;
+        }
+        
+        .post-full-content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .post-full-content h2 {
+            margin: 30px 0 15px;
+            color: #2c3e50;
+        }
+        
+        .post-full-content ul {
+            margin: 15px 0;
+            padding-left: 20px;
+        }
+        
+        .post-full-content li {
+            margin-bottom: 8px;
+        }
+        
+        .video-container {
+            position: relative;
+            width: 100%;
+            height: 0;
+            padding-bottom: 56.25%;
+            margin: 20px 0;
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 8px;
+            border: none;
+        }
+        
+        .download-links {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .download-links h3 {
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        
+        .download-links a {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+        
+        .download-links a:hover {
+            background: #2980b9;
+        }
+        
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            background: #95a5a6;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: background 0.3s;
+            border: none;
+            font-family: inherit;
+            font-size: inherit;
+        }
+        
+        .back-button:hover {
+            background: #7f8c8d;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .posts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .post-card {
+                height: auto;
+                min-height: 400px;
+            }
+            
+            .nav-menu {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-menu li {
+                margin: 5px 0;
+            }
+            
+            .single-post-title {
+                font-size: 1.6em;
+            }
+            
+            .single-post-image {
+                height: 250px;
+            }
+            
+            .post-image {
+                height: 180px;
+            }
+            
+            .post-title {
+                -webkit-line-clamp: 4;
+                min-height: 4.8em;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 10px;
+            }
+            
+            .post-card {
+                min-height: 380px;
+            }
+            
+            .post-content {
+                padding: 15px;
+            }
+            
+            .single-post-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">৯/১১</h1>
+            <p class="tagline">৯/১১ নিয়ে সংশয় নিরসন | সকল আপত্তির দালিলিক জবাবসমূহ</p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="container">
+            <ul class="nav-menu">
+                <li><a href="#" onclick="showHomePage()">প্রচ্ছদ</a></li>
+                <li><a href="#posts">সকল পোস্ট</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div id="home-page">
+            <h2 style="margin: 30px 0 20px; color: #2c3e50; text-align: center;">সকল পোস্ট</h2>
+            <div class="posts-grid" id="posts-container">
+                <!-- Posts will be loaded here by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Single Post View (Initially Hidden) -->
+        <div id="single-post-page" style="display: none;">
+            <button class="back-button" onclick="showHomePage()">← সকল পোস্ট দেখুন</button>
+            <div id="single-post-container">
+                <!-- Single post content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; ২০২৫ 9/11. সকল স্বত্ব সংরক্ষিত।</p>
+        </div>
+    </footer>
+
+    <script>
+        // All posts data with images - NO CONTENT CHANGED
+        const allPosts = {
+            'post-1': {
+                title: "🎬❝মূল কুফফারদের উপর আক্রমণের ৩ মাস পর শহিদ শাইখ উসামা বিন লাদেন রহি: 'র ভিডিও বার্তা | আল-ক্বাদিসিয়াহ মিডিয়া ❞ | পর্ব : ০১-০৩",
+                category: "৯/১১",
+                image: "https://images.unsplash.com/photo-1762600496038-ec227c1ddd32?ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&amp;auto=format&amp;fit=crop&amp;q=80&amp;w=2614",
+                content: `
+
+                    <h2>সরাসরি ভিডিও দেখুন:</h2>
+                    
+                    <div class="video-container">
+                        <iframe src="https://player.odycdn.com/v6/streams/0e2670f8e11923469b7b7aca8c1d85adc502118d/0a1767.mp4" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    
+                    <div class="download-links">
+                        <h3>ডাউনলোড লিঙ্ক</h3>
+                        <a href="https://player.odycdn.com/v6/streams/0e2670f8e11923469b7b7aca8c1d85adc502118d/0a1767.mp4" target="_blank">Link 1</a>
+                        <a href="https://download.ru/files/ypvY7rMN" target="_blank">Link 2</a>
+                    </div>
+                `,
+                author: "",
+                views: "",
+                date: ""
+            },
+            'post-2': {
+                title: "🎬❝প্রত্যেক আমেরিকান আমাদের শত্রু❞ | শাইখ উসামা বিন লাদেন রহি:",
+                category: "৯/১১",
+                image: "https://i.ibb.co/9Hgxjghn/Picsart-25-11-08-19-25-53-838.jpg",
+                content: `
+                    
+                    <img src="https://i.ibb.co/9Hgxjghn/Picsart-25-11-08-19-25-53-838.jpg" alt="Photography">
+                    
+                    <h2>সরাসরি ভিডিও দেখুন:</h2>
+                   
+                    
+                    <div class="video-container">
+                        <iframe src="https://player.odycdn.com/v6/streams/ded76461c139bbc23725d5d60d45d7be0a336af0/c98d96.mp4" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    
+                    <div class="download-links">
+                        <h3>ডাউনলোড লিঙ্ক</h3>
+                        <a href="https://player.odycdn.com/v6/streams/ded76461c139bbc23725d5d60d45d7be0a336af0/c98d96.mp4" target="_blank">Link 1</a>
+                        <a href="https://download.ru/files/cZdwWLYu" target="_blank">Link 2</a>
+                    </div>
+                `,
+                author: "",
+                views: "",
+                date: ""
+            },
+            'post-3': {
+                title: "📜❝৯/১১ এর হামলার জন্য কে দায়ী? আল-কায়েদার পক্ষ থেকে ৯/১১ হামলার দায় স্বীকারের দলীল প্রমাণ❞ — আব্দুল হামিদ",
+                category: "৯/১১",
+                image: "https://i.ibb.co/Txp2hLkh/911-kedayi.jpg",
+                content: `
+                   
+                    <img src="https://i.ibb.co/Txp2hLkh/911-kedayi.jpg" alt="Healthy Food">
+                    
+                    <h2>সরাসরি পড়ুন & ডাউনলোড করুনঃ</h2>
+                    
+                    <div class="download-links">
+                        <a href="https://archive.gnews.to/index.php/s/w83LrnmHAnmzF8X" target="_blank"> PDF Link 1</a>
+                        <a href="https://banglafiles.net/index.php/s/7Qs2qayypSEXFKE" target="_blank"> PDF Link 2</a>
+			<a href="https://archive.org/download/web-banner-9-11/article_who%20did%20it%20alfirdaws.pdf" target="_blank"> PDF Link 3</a>
+                    </div>
+                `,
+                author: "Chef Healthy",
+                views: "3,120",
+                date: "২০২৫-০১-১৩"
+            },
+            'post-4': {
+                title: "📜❝৯/১১ কি সাজানো নাটক?❞ - শহিদ শায়খ সামির খান রাহিমাহুল্লাহ | ",
+                category: "৯/১১",
+                image: "https://i.ibb.co/cSNfnkS4/911-kisajanonatok.jpg",
+                content: `
+                    
+                    <img src="https://i.ibb.co/cSNfnkS4/911-kisajanonatok.jpg" alt="Mobile Development">
+                    
+                   <h2>সরাসরি পড়ুন & ডাউনলোড করুনঃ</h2>
+                    
+                    <div class="download-links">
+                        <a href="https://archive.gnews.to/index.php/s/43P7rsMWyYseoKR" target="_blank"> PDF Link 1</a>
+                        <a href="https://banglafiles.net/index.php/s/QsBPJxEBEHRj3x3" target="_blank"> PDF Link 2</a>
+			<a href="https://archive.org/download/9-11-inside_20210617_0802/9-11%20inside.pdf" target="_blank"> PDF Link 3</a>
+			<a href="http://www.mediafire.com/file/jcop0afvfrqacs4/911-refuting-conspiracies-updated.pdf" target="_blank"> PDF Link 4</a>
+                    </div>
+                `,
+                author: "App Developer",
+                views: "2,890",
+                date: "২০২৫-০১-১২"
+            },
+            'post-5': {
+                title: "📜ওবামার প্রতি চিঠি: ৯/১১ অপারেশনের নেপথ্য কারণ",
+                category: "৯/১১",
+                image: "https://i.ibb.co/B5hZbFYM/ubamarporikhulaciti.jpg",
+                content: `
+                    <p>📜ইতিহাসের মোড় ঘুরিয়ে দেওয়া ৯/১১ অপারেশনের মূল পরিকল্পনাকারী ‘শায়খ খালিদ শেইখ মুহাম্মাদ ফাক্কাল্লাহু আসরাহ’ এর পক্ষ থেকে || ওবামার প্রতি চিঠি: ৯/১১ অপারেশনের নেপথ্য কারণ | PDF</p>
+                    
+                    <img src="https://i.ibb.co/B5hZbFYM/ubamarporikhulaciti.jpg" alt="Graphic Design">
+                    
+                   <h2>সরাসরি পড়ুন & ডাউনলোড করুনঃ</h2>
+                    
+                    <div class="download-links">
+                        <a href="https://archive.gnews.to/index.php/s/rBYJ2Z6c93HFHg8" target="_blank"> PDF Link 1</a>
+                        <a href="https://banglafiles.net/index.php/s/ptHSCffTyBeXcQg" target="_blank"> PDF Link 2</a>
+			<a href="https://archive.org/download/57.khaledshaikhmuhammad/57.khaled%20shaikh%20muhammad.pdf" target="_blank"> PDF Link 3</a>
+			
+                    </div>
+                `,
+                author: "Design Expert",
+                views: "2,150",
+                date: "২০২৫-০১-১১"
+            },
+            'post-6': {
+                title: "ফিদায়ী অভিযানের বিষয়ে ইসলামের বিধান (এটি কি আত্নহত্যা নাকি শাহাদাহ বরণ?) – শায়খ ইউসুফ ইবনে সালেহ",
+                category: "৯/১১",
+		
+                image: "https://i.ibb.co/GvSskt2Y/fidayi-ovijaner-bishoye-islamer-bidhan.jpg",
+                content: `
+                   
+                    
+		    <p>বইটি লিখেছেন শহীদ, আল-হাফিজ, মুজাহিদ শাইখ ইউসূফ ইবন সালেহ্‌ আল-উয়াইরী(আল্লাহ্‌ তা’আলা তাঁর প্রতি রহমত বর্ষণ করুন)। মূল বইটি অনুবাদ করেছে আযযাম পাবলিকেশন্স। পরবর্তীতে আবু কুতাইবাহ আশ-শামি (আল্লাহ তাকে হিফাযত করুন) এর কিতাব “আল-ইসাবাহ ফি তালাব আশ-শাহাদাহ্‌”এর অনুসরণে এতে সম্পাদন, পূণঃসংশোধন এবং টিকা সংযোজন করেছে আত-তিবয়ান পাবলিকেশন্স</p>
+                    <img src="https://i.ibb.co/GvSskt2Y/fidayi-ovijaner-bishoye-islamer-bidhan.jpg" alt="Digital Marketing">
+                    <h2>সরাসরি পড়ুন & ডাউনলোড করুনঃ</h2>
+                    
+                    <div class="download-links">
+                        <a href="https://archive.org/download/TheIslamicRulingOnThePermissibilityOfSelf-sacrificialOperationsbangla/MOPS.pdf" target="_blank"> PDF Link 1</a>
+                        <a href="https://download1591.mediafire.com/uese9wadsbgggOxTXO-u820_5godtQxHiW1S6DeYhrhn1pNTBtwiOR5u9OatOQ8-lMalWr0Qf9vjpQuuCxgVzOg_0L8Y2Cm-nBIHN23Fx09gnX2Z8PkjRBjhhfyUKckPdvfcBkiwvUbwDicSr4Bd5orNKKazdU1U-1cgrIJtJEt5bbg/ym1asmyzm2lxsgd/fidayei+ovijan.pdf" target="_blank"> PDF Link 2</a>
+			
+                    </div>
+                `,
+                author: "Marketing Guru",
+                views: "3,450",
+                date: "২০২৫-০১-১০"
+            }
+        };
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadAllPosts();
+            setupEventListeners();
+        });
+
+        // Load all posts in the grid
+        function loadAllPosts() {
+            const postsContainer = document.getElementById('posts-container');
+            let postsHTML = '';
+
+            for (const postId in allPosts) {
+                const post = allPosts[postId];
+                postsHTML += `
+                    <div class="post-card" data-post-id="${postId}">
+                        <img src="${post.image}" alt="${post.title}" class="post-image" loading="lazy">
+                        <div class="post-content">
+                            <span class="post-category">${post.category}</span>
+                            <h3 class="post-title">${post.title}</h3>
+                            <p class="post-excerpt">${getExcerpt(post.content, 120)}</p>
+                            <div class="post-meta">
+                                <span>${post.author || ''}</span>
+                                <span>${post.views || ''}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            postsContainer.innerHTML = postsHTML;
+            setupPostClickListeners();
+        }
+
+        // Get clean excerpt without HTML tags
+        function getExcerpt(content, length) {
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = content;
+            const text = tempDiv.textContent || tempDiv.innerText || '';
+            return text.substring(0, length) + (text.length > length ? '...' : '');
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            document.getElementById('backToHome').addEventListener('click', showHomePage);
+            document.querySelector('.nav-home').addEventListener('click', function(e) {
+                e.preventDefault();
+                showHomePage();
+            });
+        }
+
+        // Setup post click listeners
+        function setupPostClickListeners() {
+            document.querySelectorAll('.post-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const postId = this.getAttribute('data-post-id');
+                    showSinglePost(postId);
+                });
+            });
+        }
+
+        // Show single post
+        function showSinglePost(postId) {
+            const post = allPosts[postId];
+            if (!post) return;
+
+            const singlePostContainer = document.getElementById('single-post-container');
+            
+            singlePostContainer.innerHTML = `
+                <div class="single-post">
+                    <img src="${post.image}" alt="${post.title}" class="single-post-image" loading="lazy">
+                    <div class="single-post-content">
+                        <span class="post-category">${post.category}</span>
+                        <h1 class="single-post-title">${post.title}</h1>
+                        <div class="post-meta">
+                            <span>লেখক: ${post.author || 'অজানা'}</span>
+                            <span>${post.views || '0'} বার পড়া হয়েছে</span>
+                            <span>প্রকাশিত: ${post.date || 'তারিখ不详'}</span>
+                        </div>
+                        <div class="post-full-content">
+                            ${post.content}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Update page title
+            document.title = post.title + ' | ৯/১১';
+
+            // Switch views
+            document.getElementById('home-page').style.display = 'none';
+            document.getElementById('single-post-page').style.display = 'block';
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Show home page
+        function showHomePage() {
+            document.getElementById('home-page').style.display = 'block';
+            document.getElementById('single-post-page').style.display = 'none';
+            document.title = '৯/১১';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Handle URL parameters for direct post access
+        const urlParams = new URLSearchParams(window.location.search);
+        const postIdFromUrl = urlParams.get('post');
+        if (postIdFromUrl && allPosts[postIdFromUrl]) {
+            showSinglePost(postIdFromUrl);
+        }
+
+        // Handle browser back/forward
+        window.addEventListener('popstate', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const postId = urlParams.get('post');
+            if (postId && allPosts[postId]) {
+                showSinglePost(postId);
+            } else {
+                showHomePage();
+            }
+        });
+    </script>
+</body>
+</html>
